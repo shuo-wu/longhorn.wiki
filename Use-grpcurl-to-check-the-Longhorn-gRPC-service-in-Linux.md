@@ -12,3 +12,40 @@ mv grpcurl /usr/local/bin/
 wget https://raw.githubusercontent.com/longhorn/longhorn-instance-manager/master/pkg/rpc/rpc.proto
 grpcurl -d '' -plaintext -import-path ./ -proto rpc.proto 10.42.4.168:8500 ProcessManagerService/ProcessList
 ```
+
+The result should be similar to the following:
+```
+{
+  "processes": {
+    "vol-e-e4037718": {
+      "spec": {
+        "name": "vol-e-e4037718",
+        "binary": "/engine-binaries/longhornio-longhorn-engine-master/longhorn",
+        "args": [
+          "controller",
+          "vol",
+          "--frontend",
+          "tgt-blockdev",
+          "--replica",
+          "tcp://10.42.1.143:10000",
+          "--replica",
+          "tcp://10.42.4.154:10000",
+          "--replica",
+          "tcp://10.42.2.150:10000",
+          "--listen",
+          "0.0.0.0:10000"
+        ],
+        "portCount": 1,
+        "portArgs": [
+          "--listen,0.0.0.0:"
+        ]
+      },
+      "status": {
+        "state": "running",
+        "portStart": 10000,
+        "portEnd": 10000
+      }
+    }
+  }
+}
+```
